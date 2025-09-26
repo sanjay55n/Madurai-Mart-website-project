@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaduraiMart - Premium Department Store</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --error-color: #e74c3c;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #c0392b;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('image9.jpeg');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 0;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .color-changing-title {
+            background: linear-gradient(45deg, #ffffff, #00f767, #00bae4, #03e079, #f3bd0a);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        .color-changing-subtitle {
+            background: linear-gradient(45deg, #ffffff, #1809e6, #f50e5f, #FDCB6E);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 4rem 0;
+            background: rgb(255, 255, 255);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .category-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .category-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        /* Featured Products */
+        .featured-products {
+            padding: 4rem 0;
+            background: var(--light-gray);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        
+        .rating {
+            color: var(--warning-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-column ul li i {
+            margin-right: 10px;
+            color: var(--accent-color);
+            margin-top: 4px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .store-location {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .store-location:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .store-location h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .store-location h4 i {
+            margin-right: 8px;
+        }
+        
+        .store-location p {
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+        
+        .store-hours {
+            font-size: 0.85rem;
+            color: #bbb;
+            margin-top: 0.5rem;
+        }
+        
+        .map-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .map-link:hover {
+            color: #5dade2;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 1rem;
+            position: relative;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            box-shadow: 0 0 5px var(--accent-color);
+        }
+        
+        .newsletter-form button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 1.2rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background: #f13e08;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .payment-methods i {
+            font-size: 2rem;
+            color: #ddd;
+        }
+        
+        /* Validation Styles */
+        .validation-message {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease;
+        }
+        
+        .validation-success {
+            background: var(--success-color);
+        }
+        
+        .validation-error {
+            background: var(--error-color);
+        }
+        
+        .validation-warning {
+            background: var(--warning-color);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .validation-message button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        
+        .input-error {
+            border: 2px solid var(--error-color) !important;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.3) !important;
+        }
+        
+        .input-success {
+            border: 2px solid var(--success-color) !important;
+            box-shadow: 0 0 5px rgba(39, 174, 96, 0.3) !important;
+        }
+        
+        .error-text {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        /* Login/Signup Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+        }
+        
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 1rem 0;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .auth-buttons {
+                justify-content: center;
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+                padding: 0.8rem;
+            }
+            
+            .validation-message {
+                min-width: 250px;
+                right: 10px;
+                top: 80px;
+            }
+        }
+        .input-error {
+    border-color: #ff3860;
+    box-shadow: 0 0 0 0.125em rgba(255, 56, 96, 0.25);
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="log.png" alt="MaduraiMart Logo" width="63" height="63">
+                    <span>MaduraiMart</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Deals</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Stores</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-outline" id="loginBtn">Login</a>
+                    <a href="#" class="btn btn-primary" id="signupBtn">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login to MaduraiMart</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                    <span class="error-text" id="loginEmailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                    <span class="error-text" id="loginPasswordError"></span>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                    <span class="error-text" id="signupNameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                    <span class="error-text" id="signupEmailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" required>
+                    <span class="error-text" id="signupPhoneError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                    <span class="error-text" id="signupPasswordError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" required>
+                    <span class="error-text" id="signupConfirmPasswordError"></span>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="color-changing-title">Welcome to MaduraiMart</h1>
+            <h3><p class="color-changing-subtitle">Discover the latest trends in fashion, electronics, home goods and more. Quality products at unbeatable prices.</p></h3>
+            <a href="#categories" class="btn btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('image 1.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>Fashion</h3>
+                        <p>Latest trends for men, women and kids</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('image2.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>Electronics</h3>
+                        <p>Smartphones, laptops, gadgets and more</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('image3.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>Home & Garden</h3>
+                        <p>Furniture, decor, and outdoor living</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('image4.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>Beauty & Health</h3>
+                        <p>Cosmetics, skincare, and wellness products</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('image5.jpeg');"></div>
+                    <div class="product-content">
+                        <h3>Wireless Headphones</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="price"> ₨.699.99</p>
+                        <a href="#" class="btn btn-primary add-to-cart">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('image6.jpeg');"></div>
+                    <div class="product-content">
+                        <h3>Smart Watch</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="price"> ₨.3499</p>
+                        <a href="#" class="btn btn-primary add-to-cart">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('image7.jpeg');"></div>
+                    <div class="product-content">
+                        <h3>Bluetooth Speaker</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="price"> ₨.1500.99</p>
+                        <a href="#" class="btn btn-primary add-to-cart">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('image8.jpeg');"></div>
+                    <div class="product-content">
+                        <h3>All Model Shoes</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="price"> ₨.999</p>
+                        <a href="#" class="btn btn-primary add-to-cart">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Store Locations</h3>
+                    
+                    <div class="store-location">
+                        <h4><i class="fas fa-map-marker-alt"></i> MA RACE COURSE</h4>
+                        <p><i class="fas fa-building"></i> 312/5A.MADURAI BIBIKULAM </p>
+                        <p><i class="fas fa-city"></i> MADURAI, TAMIL NADU (TN), India (IN), Pin Code:- 625002</p>
+                        <p><i class="fas fa-phone"></i> +91 56564-56564</p>
+                        <p class="store-hours"><i class="fas fa-clock"></i> Mon-Sat: 10AM-10PM, Sun: 11AM-8PM</p>
+                        <a href="#" class="map-link"><i class="fas fa-directions"></i> Get Directions</a>
+                    </div>
+                    
+                    <div class="store-location">
+                        <h4><i class="fas fa-map-marker-alt"></i> AVANIVAPURAM  MADURAI </h4>
+                        <p><i class="fas fa-building"></i> 475.AVANIVAPURAM MADURAI SOUTH IDAYAR SANDHU</p>
+                        <p><i class="fas fa-city"></i> VAIGAI STREET, MADURAI, TAMIL NADU, India (IN), Pin Code:- 625012</p>
+                        <p><i class="fas fa-phone"></i>+91 999-44-999-44</p>
+                        <p class="store-hours"><i class="fas fa-clock"></i> Mon-Sat: 9AM-9PM, Sun: 10AM-6PM</p>
+                        <a href="#" class="map-link"><i class="fas fa-directions"></i> Get Directions</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><i class="fas fa-headset"></i> <a href="#">Contact Us</a></li>
+                        <li><i class="fas fa-question-circle"></i> <a href="#">FAQ</a></li>
+                        <li><i class="fas fa-shipping-fast"></i> <a href="#">Shipping Policy</a></li>
+                        <li><i class="fas fa-exchange-alt"></i> <a href="#">Returns & Refunds</a></li>
+                        <li><i class="fas fa-gift"></i> <a href="#">Gift Cards</a></li>
+                        <li><i class="fas fa-user-shield"></i> <a href="#">Privacy Policy</a></li>
+                        <li><i class="fas fa-file-contract"></i> <a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About MaduraiMart</h3>
+                    <ul>
+                        <li><i class="fas fa-history"></i> <a href="#">Our Story</a></li>
+                        <li><i class="fas fa-briefcase"></i> <a href="#">Careers</a></li>
+                        <li><i class="fas fa-chart-line"></i> <a href="#">Investor Relations</a></li>
+                        <li><i class="fas fa-leaf"></i> <a href="#">Sustainability</a></li>
+                        <li><i class="fas fa-newspaper"></i> <a href="#">Press & Media</a></li>
+                        <li><i class="fas fa-hand-holding-heart"></i> <a href="#">Community</a></li>
+                        <li><i class="fas fa-store"></i> <a href="#">Store Locator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <p>Subscribe to our newsletter for the latest updates and exclusive offers</p>
+                    
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Enter your email" id="newsletterEmail" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <span class="error-text" id="newsletterError"></span>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    
+                    <h3 style="margin-top: 2rem;">We Accept</h3>
+                    <div class="payment-methods">
+                        <i class="fab fa-google-pay" title="Google Pay"></i>
+                        <i class="fab fa-amazon-pay" title="Amazon Pay"></i>
+                        <i class="fas fa-mobile-alt" title="PhonePe"></i>
+                        <i class="fas fa-rupee-sign" title="UPI"></i>
+                        <i class="fas fa-credit-card" title="Credit/Debit Cards"></i>
+                        <i class="fas fa-university" title="Net Banking"></i>
+                        <i class="fas fa-wallet" title="Paytm Wallet"></i>
+                        <i class="fas fa-money-bill-wave" title="Cash on Delivery"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 MaduraiMart Department Stores. All rights reserved.</p>
+                <p>MaduraiMart and the MaduraiMart logo are trademarks of MaduraiMart Holdings Inc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const button = document.getElementById('myButton');
+    button.addEventListener('click', function() {
+        alert('Button clicked!');
+    });
+});
+            // Validation Functions
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            function validatePhone(phone) {
+                const re = /^[\+]?[1-9][\d]{9,14}$/;
+                return re.test(phone.replace(/[\s\-\(\)]/g, ''));
+            }
+
+            function validatePassword(password) {
+                return password.length >= 6;
+            }
+
+            function validateName(name) {
+                return name.trim().length >= 2;
+            }
+
+            // Notification System
+            function showNotification(message, type) {
+                // Remove existing notifications
+                const existingNotification = document.querySelector('.validation-message');
+                if (existingNotification) {
+                    existingNotification.remove();
+                }
+
+                const notification = document.createElement('div');
+                notification.className = `validation-message validation-${type}`;
+                notification.innerHTML = `
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.remove()">&times;</button>
+                `;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.remove();
+                    }
+                }, 5000);
+            }
+
+            // Newsletter Form Validation
+            const newsletterForm = document.getElementById('newsletterForm');
+            const newsletterEmail = document.getElementById('newsletterEmail');
+            const newsletterError = document.getElementById('newsletterError');
+
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = newsletterEmail.value.trim();
+                
+                if (!email) {
+                    newsletterError.textContent = 'Please enter your email address';
+                    newsletterEmail.classList.add('input-error');
+                    return;
+                }
+
+                if (!validateEmail(email)) {
+                    newsletterError.textContent = 'Please enter a valid email address';
+                    newsletterEmail.classList.add('input-error');
+                    return;
+                }
+
+                newsletterError.textContent = '';
+                newsletterEmail.classList.remove('input-error');
+                newsletterEmail.classList.add('input-success');
+                
+                showNotification('Thank you for subscribing to our newsletter!', 'success');
+                newsletterForm.reset();
+                
+                setTimeout(() => {
+                    newsletterEmail.classList.remove('input-success');
+                }, 3000);
+            });
+
+            newsletterEmail.addEventListener('input', function() {
+                newsletterError.textContent = '';
+                this.classList.remove('input-error', 'input-success');
+            });
+
+            // Modal Handling
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            const closeButtons = document.querySelectorAll('.close-modal');
+
+            function openModal(modal) {
+                modal.style.display = 'flex';
+            }
+
+            function closeModal(modal) {
+                modal.style.display = 'none';
+            }
+
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openModal(loginModal);
+            });
+
+            signupBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openModal(signupModal);
+            });
+
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    closeModal(modal);
+                });
+            });
+
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    closeModal(e.target);
+                }
+            });
+
+           // Login Form Validation
+const loginForm = document.getElementById('loginForm');
+loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let isValid = true;
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const emailError = document.getElementById('loginEmailError');
+    const passwordError = document.getElementById('loginPasswordError');
+
+    // Clear previous errors
+    emailError.textContent = '';
+    passwordError.textContent = '';
+    document.getElementById('loginEmail').classList.remove('input-error');
+    document.getElementById('loginPassword').classList.remove('input-error');
+
+    if (!email) {
+        emailError.textContent = 'Email is required';
+        document.getElementById('loginEmail').classList.add('input-error');
+        isValid = false;
+    } else if (!validateEmail(email)) {
+        emailError.textContent = 'Please enter a valid email';
+        document.getElementById('loginEmail').classList.add('input-error');
+        isValid = false;
+    }
+
+    if (!password) {
+        passwordError.textContent = 'Password is required';
+        document.getElementById('loginPassword').classList.add('input-error');
+        isValid = false;
+    } else if (!validatePassword(password)) {
+        passwordError.textContent = 'Password must be at least 6 characters';
+        document.getElementById('loginPassword').classList.add('input-error');
+        isValid = false;
+    }
+
+    if (isValid) {
+        // Form is valid, proceed with submission
+        loginForm.submit();
+        // Or make an API call here
+    }
+});
+
+// Email validation function
+function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+// Password validation function (at least 6 characters)
+function validatePassword(password) {
+    return password.length >= 6;
+}
+// Enhanced password validation (optional)
+function validatePassword(password) {
+    // At least 6 characters, with optional complexity requirements
+    if (password.length < 6) return false;
+    
+    // Optional: Add more complexity rules
+    // const hasUpperCase = /[A-Z]/.test(password);
+    // const hasLowerCase = /[a-z]/.test(password);
+    // const hasNumbers = /\d/.test(password);
+    
+    return true;
+}
+
+// Real-time validation as user types (optional)
+document.getElementById('loginEmail').addEventListener('blur', function() {
+    // Validate email when user leaves the field
+});
+
+document.getElementById('loginPassword').addEventListener('blur', function() {
+    // Validate password when user leaves the field
+});
+ </script>
+</body>
+</html>
